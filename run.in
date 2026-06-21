@@ -1,0 +1,18 @@
+potential    nep.txt
+velocity     300
+
+ensemble     nvt_ber 300 300 100
+fix          0 
+#fix          21  #fixed area
+time_step    1     #1fs
+dump_thermo  1000        
+dump_position 1000
+run          100000
+
+ensemble     heat_lan 300 100 20 1 21
+fix          0 
+#fix          21
+compute      0 10 100 temperature
+#compute_shc  2 250 2 1000 400.0 group 0 9  #sampled every 2 steps;correlation time is 250*2*1fs;z direction;
+compute_shc  2 250 2 1000 400.0 group 0 10
+run          2000000
